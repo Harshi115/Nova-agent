@@ -425,3 +425,20 @@ html, body, #root {
   .input-area { padding: 12px 16px 16px; }
   .msg-content { max-width: 88%; }
 }
+
+/* Connection and keyboard-accessible controls */
+.tool-btn{background:transparent;text-align:left;font-family:var(--font);width:100%}
+.sugg-chip{font-family:var(--font)}
+.connection-panel{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:12px 24px;border-bottom:1px solid var(--border);background:var(--bg2);flex-shrink:0}
+.connection-copy{display:flex;flex-direction:column;gap:4px;flex:1;min-width:200px}
+.connection-copy label{font-size:13px;font-weight:600;color:var(--text)}
+.connection-copy span{font-size:11px;color:var(--text2);line-height:1.5}
+.key-controls{display:flex;gap:6px;flex:1;min-width:220px}
+.key-controls input{min-width:0;flex:1;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px;color:var(--text);font-family:var(--font)}
+.key-controls button,.cancel-btn{font-family:var(--font);background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text2);cursor:pointer}
+.key-controls button:disabled{opacity:.45;cursor:not-allowed}
+.status-dot.offline{background:var(--text2);animation:none}
+.request-notice{color:#ffcf91;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:13px}
+.cancel-btn{margin-bottom:8px}
+@media(max-width:600px){.connection-panel{padding:10px 14px}.connection-copy,.key-controls{min-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
