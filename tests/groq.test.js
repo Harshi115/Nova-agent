@@ -28,3 +28,14 @@ test('invalid response is handled and abort is preserved', async () => {
   const controller=new AbortController(); controller.abort()
   await assert.rejects(askGroq({...input,signal:controller.signal,fetcher:async(_url,opts)=>{assert.equal(opts.signal.aborted,true);throw new DOMException('Aborted','AbortError')}}),{name:'AbortError'})
 })
+
+test('retries supported model on unavailable model response', async () => {
+  const models=[]
+  const reply=await askGroq({...input,fetcher:async (_url,opts)=>{
+    models.push(JSON.parse(opts.body).model)
+    if(models.length===1)return new Response('',{status:404})
+    return new Response(JSON.stringify({choices:[{message:{content:'Recovered'}}]}))
+  }})
+  assert.deepEqual(models,['openai/gpt-oss-20b','openai/gpt-oss-120b'])
+  assert.equal(reply,'Recovered')
+})
